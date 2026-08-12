@@ -1,0 +1,201 @@
+{
+  "sample": "snipaste-slow-down.png",
+  "sha256": "3cddfdc343acd9c459a5a5e6f19b0f5709d6d279225557c6c771b22a84f0d5ff",
+  "model": "PP-OCRv6 Tiny ONNX",
+  "lineCount": 17,
+  "expectedCharacters": 807,
+  "actualCharacters": 805,
+  "levenshteinDistance": 2,
+  "characterAccuracy": 0.997522,
+  "passingAccuracy": 0.9,
+  "passed": true,
+  "items": [
+    {
+      "index": 1,
+      "text": "Why not slow down?",
+      "confidence": 0.9899870819515653,
+      "box": [
+        38,
+        37,
+        349,
+        18
+      ]
+    },
+    {
+      "index": 2,
+      "text": "为什么不放慢脚步？",
+      "confidence": 0.9866776267687479,
+      "box": [
+        38,
+        86,
+        276,
+        18
+      ]
+    },
+    {
+      "index": 3,
+      "text": "Why does it have to be frenetic? Why not just slow down? I suppose you could, but I",
+      "confidence": 0.9951337145035526,
+      "box": [
+        35,
+        182,
+        877,
+        16
+      ]
+    },
+    {
+      "index": 4,
+      "text": "don't recommend it. It's just such a miserable experience to spend your day",
+      "confidence": 0.9796023511886597,
+      "box": [
+        34,
+        225,
+        882,
+        15
+      ]
+    },
+    {
+      "index": 5,
+      "text": "close-reading LLM output: carefully chewing and savoring each morsel of slop. It's",
+      "confidence": 0.9748490387346687,
+      "box": [
+        34,
+        267,
+        903,
+        15
+      ]
+    },
+    {
+      "index": 6,
+      "text": "far less unpleasant to skim through quickly and pick out the useful nuggets of content",
+      "confidence": 0.9907973665137624,
+      "box": [
+        34,
+        310,
+        898,
+        15
+      ]
+    },
+    {
+      "index": 7,
+      "text": "为什么非得如此疯狂?为什么不干脆放慢脚步?我想你可以这么做，但我不推荐。整天仔",
+      "confidence": 0.9815436127858285,
+      "box": [
+        35,
+        361,
+        922,
+        15
+      ]
+    },
+    {
+      "index": 8,
+      "text": "细阅读LLM的输出实在是一种痛苦的体验：细细咀嚼和品味每一口“垃圾内容”。快速浏",
+      "confidence": 0.9937324672937393,
+      "box": [
+        35,
+        404,
+        911,
+        14
+      ]
+    },
+    {
+      "index": 9,
+      "text": "览并挑出有用的内容片段，要远没那么令人不快。",
+      "confidence": 0.9982229254462502,
+      "box": [
+        35,
+        446,
+        501,
+        15
+      ]
+    },
+    {
+      "index": 10,
+      "text": "Couldn't you simply do more of the work by hand? It's unfortunately true that tech is",
+      "confidence": 0.9971053747569814,
+      "box": [
+        34,
+        543,
+        884,
+        15
+      ]
+    },
+    {
+      "index": 11,
+      "text": "high-pressure these days. If you've got the time and space to work more slowly, that's",
+      "confidence": 0.9901770568171213,
+      "box": [
+        34,
+        585,
+        890,
+        15
+      ]
+    },
+    {
+      "index": 12,
+      "text": "great! But when your company gives you a “solve this task ten times more quickly",
+      "confidence": 0.9788793966174125,
+      "box": [
+        33,
+        627,
+        854,
+        16
+      ]
+    },
+    {
+      "index": 13,
+      "text": "button, you are heavily incentivized to use it as much as possible, or risk being",
+      "confidence": 0.9784792168640796,
+      "box": [
+        33,
+        669,
+        816,
+        16
+      ]
+    },
+    {
+      "index": 14,
+      "text": "outcompeted by your peers.",
+      "confidence": 0.9973200880564176,
+      "box": [
+        34,
+        712,
+        284,
+        15
+      ]
+    },
+    {
+      "index": 15,
+      "text": "难道不能多用手工完成一些工作吗？不幸的是，如今科技行业压力很大。如果你有时间和",
+      "confidence": 0.9884542104525443,
+      "box": [
+        36,
+        764,
+        924,
+        15
+      ]
+    },
+    {
+      "index": 16,
+      "text": "空间放慢工作节奏，那当然很好！但当公司给你一个“以十倍速度解决这个任务”的按钮",
+      "confidence": 0.9858377300775968,
+      "box": [
+        35,
+        806,
+        895,
+        14
+      ]
+    },
+    {
+      "index": 17,
+      "text": "时，你会有强烈的动机尽可能多地使用它，否则就有被同行超越的风险。",
+      "confidence": 0.9907566159963608,
+      "box": [
+        34,
+        848,
+        741,
+        15
+      ]
+    }
+  ]
+}

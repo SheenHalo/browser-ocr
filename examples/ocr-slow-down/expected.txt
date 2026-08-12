@@ -1,0 +1,17 @@
+Why not slow down?
+为什么不放慢脚步？
+Why does it have to be frenetic? Why not just slow down? I suppose you could, but I
+don’t recommend it. It’s just such a miserable experience to spend your day
+close-reading LLM output: carefully chewing and savoring each morsel of slop. It’s
+far less unpleasant to skim through quickly and pick out the useful nuggets of content.
+为什么非得如此疯狂？为什么不干脆放慢脚步？我想你可以这么做，但我不推荐。整天仔
+细阅读 LLM 的输出实在是一种痛苦的体验：细细咀嚼和品味每一口“垃圾内容”。快速浏
+览并挑出有用的内容片段，要远没那么令人不快。
+Couldn’t you simply do more of the work by hand? It’s unfortunately true that tech is
+high-pressure these days. If you’ve got the time and space to work more slowly, that’s
+great! But when your company gives you a “solve this task ten times more quickly”
+button, you are heavily incentivized to use it as much as possible, or risk being
+outcompeted by your peers.
+难道不能多用手工完成一些工作吗？不幸的是，如今科技行业压力很大。如果你有时间和
+空间放慢工作节奏，那当然很好！但当公司给你一个“以十倍速度解决这个任务”的按钮
+时，你会有强烈的动机尽可能多地使用它，否则就有被同行超越的风险。

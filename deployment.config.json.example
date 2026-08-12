@@ -1,0 +1,6 @@
+{
+  "workerName": "browser-ocr",
+  "siteDomain": "ocr.example.com",
+  "modelBaseUrl": "https://models.example.com/ppocrv6",
+  "ortBaseUrl": "https://models.example.com/ort/"
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "baseUrl": "https://models.example.com/ppocrv6",
+  "ortBaseUrl": "https://models.example.com/ort/",
+  "models": {
+    "tiny": {
+      "label": "Tiny",
+      "description": "快速、轻量，适合默认识别",
+      "det": "tiny/v1/det.onnx",
+      "rec": "tiny/v1/rec.onnx",
+      "charset": "tiny/v1/charset.json",
+      "detPostprocess": "dbnet",
+      "charsetSize": 6906,
+      "detInputLongSide": 960,
+      "detStride": 32,
+      "recInputHeight": 48,
+      "recMaxWidth": 1600
+    },
+    "small": {
+      "label": "Small",
+      "description": "更高精度，下载更大",
+      "det": "small/v1/det.onnx",
+      "rec": "small/v1/rec.onnx",
+      "charset": "small/v1/charset.json",
+      "detPostprocess": "dbnet",
+      "charsetSize": 18710,
+      "detInputLongSide": 640,
+      "detStride": 32,
+      "recInputHeight": 48,
+      "recMaxWidth": 1600
+    },
+    "medium": {
+      "label": "Medium",
+      "description": "最高精度，适合桌面设备",
+      "det": "medium/v1/det.onnx",
+      "rec": "medium/v1/rec.onnx",
+      "charset": "medium/v1/charset.json",
+      "detPostprocess": "dbnet",
+      "charsetSize": 18710,
+      "detInputLongSide": 640,
+      "detStride": 32,
+      "recInputHeight": 48,
+      "recMaxWidth": 1600
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/.vinext/
+/out/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+/dist/
+/.wrangler/
+
+# Local deployment settings. Copy the corresponding *.example files and keep
+# personal Worker, custom-domain, and model CDN addresses out of Git.
+/deployment.config.json
+/wrangler.jsonc
+/public/models/manifest.json
+
+# OCR model weights are downloaded locally and served from R2/CDN in deployments.
+/public/models/ppocrv6/*/v1/*.onnx
