@@ -53,6 +53,8 @@ public/models/manifest.example.json
 
 `scripts/sync-deployment-config.mjs` 验证字段后生成 `wrangler.jsonc` 和 `public/models/manifest.json`。三个包含真实地址的文件均由 `.gitignore` 排除。`npm run deploy` 始终先运行该脚本，避免将示例域名用于发布。
 
+README 提供一条 AI 部署指令。具备 GitHub 和 Cloudflare 权限的 AI 助手应使用该指令完成本地配置、模型 CORS、发布和实测；真实域名、密钥与生成文件不得提交。
+
 浏览器默认读取 `/models/manifest.json`。清单中的模型路径相对 `baseUrl` 解析；也支持使用 `NEXT_PUBLIC_OCR_MODEL_BASE_URL` 覆盖清单来源。
 
 ```text

@@ -14,6 +14,7 @@
 
 ### Changed
 
+- README 的首选部署入口改为可直接发送给 AI 助手的 Cloudflare 部署指令；开发文档保留本地配置与验证约束。
 - 公开仓库改用本地 `deployment.config.json` 生成 Worker 路由和模型清单；真实页面域名、模型资源地址及其生成文件均不再提交到 Git。
 - 重写 README 的项目简介和 Cloudflare Workers 部署步骤，并补充模型资源、CORS 与本地配置说明。
 - 将页面发布配置从 Sites 迁移为 Cloudflare Workers：新增 `wrangler.jsonc`、移除 Sites 专属打包钩子，并在 `npm run deploy` 中清除发布目录的 ONNX/WASM 副本。

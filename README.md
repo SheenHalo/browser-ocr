@@ -33,78 +33,19 @@ npm run test:ocr-sample
 
 `test:ocr-sample` 使用 `examples/ocr-slow-down/snipaste-slow-down.png`，将本次结果写入该目录，并要求归一化字符准确率不低于 90%。
 
-## 部署到 Cloudflare Workers
+## 让 AI 部署到 Cloudflare
 
-部署由一个本地配置文件驱动。真实域名和模型 CDN 地址不会进入 Git；仓库只包含示例配置。因此，公开仓库可直接分享，而每个部署者只需要填写自己的域名。
-
-### 1. 准备模型静态资源
-
-将 PP-OCRv6 的 `det.onnx`、`rec.onnx`、`charset.json` 上传到你自己的对象存储或 CDN，目录应为：
+将本仓库的 GitHub 链接替换到下面这句话的 `<仓库链接>`，整句发送给你常用的 AI 助手即可：
 
 ```text
-ppocrv6/{tiny|small|medium}/v1/{det.onnx,rec.onnx,charset.json}
-ort/
+请将 <仓库链接> 这个 Browser OCR 项目部署到我的 Cloudflare Workers，使用我账户中的自定义域名和 R2 模型存储，按仓库 README 配置模型 CORS 并完成页面与 OCR 实测；不要把域名、密钥或本地部署配置提交回 GitHub。
 ```
 
-`ort/` 必须同时包含 ONNX Runtime 的 `.mjs` 加载器和匹配的 `.wasm` 文件。模型来源、许可证和文件对应关系见 [`public/models/README.md`](public/models/README.md)。ONNX 权重被 `.gitignore` 排除，不会上传到仓库或 Worker 静态资源包。
+AI 助手需要 GitHub 与 Cloudflare 的操作权限，并会向你询问要使用的页面域名。模型目录、运行时文件和 CORS 规则已在仓库文档中说明；AI 应使用这些说明完成模型发布和验证。
 
-如果模型放在 Cloudflare R2，请为模型域名配置 CORS，至少允许页面域名和本地开发地址读取 `GET`、`HEAD`：
+仓库已忽略 `deployment.config.json`、`wrangler.jsonc` 和 `public/models/manifest.json`。它们会保存每个部署实例的域名与模型地址；公开仓库只保留对应的 `*.example` 模板。
 
-```json
-[
-  {
-    "AllowedOrigins": ["https://ocr.example.com", "http://localhost:3003"],
-    "AllowedMethods": ["GET", "HEAD"],
-    "AllowedHeaders": ["*"]
-  }
-]
-```
-
-### 2. 填写本地部署配置
-
-复制配置模板；PowerShell 可以直接使用：
-
-```powershell
-Copy-Item deployment.config.json.example deployment.config.json
-```
-
-编辑新建的 `deployment.config.json`：
-
-```json
-{
-  "workerName": "browser-ocr",
-  "siteDomain": "ocr.example.com",
-  "modelBaseUrl": "https://models.example.com/ppocrv6",
-  "ortBaseUrl": "https://models.example.com/ort/"
-}
-```
-
-| 字段 | 含义 |
-| --- | --- |
-| `workerName` | Cloudflare Worker 名称。 |
-| `siteDomain` | 已在 Cloudflare 账户中托管的页面域名；不填协议和路径。 |
-| `modelBaseUrl` | 模型 `ppocrv6` 目录的完整 URL。 |
-| `ortBaseUrl` | ONNX Runtime 的 `ort/` 目录 URL。 |
-
-生成部署文件：
-
-```powershell
-npm run configure:deployment
-```
-
-该命令生成 `wrangler.jsonc` 和 `public/models/manifest.json`。二者以及原始配置文件都被 Git 忽略；请不要手工把它们加入提交。仓库中的 `*.example` 文件只提供字段和结构参考。
-
-### 3. 登录并发布
-
-先安装依赖并通过 Wrangler 登录：
-
-```powershell
-npm ci
-npx wrangler login
-npm run deploy
-```
-
-`npm run deploy` 会重新生成本地配置、编译 Worker、移除发布目录中重复的 ONNX/WASM 文件，然后调用 `wrangler deploy`。部署前确认 `siteDomain` 已存在于同一个 Cloudflare 账户；部署完成后可用浏览器打开该域名，并用一张图片实际验证模型和 CORS。
+如需人工排障或不使用 AI，可参阅 [开发说明](docs/DEVELOPMENT.md#3-本地部署配置) 中的命令行配置方式。
 
 ## 配置与隐私
 

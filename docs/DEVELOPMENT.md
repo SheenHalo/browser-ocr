@@ -21,7 +21,17 @@ npm test
 npm run test:ocr-sample
 ```
 
-## 2. 本地部署配置
+## 2. 交给 AI 助手部署
+
+将 GitHub 仓库地址代入以下一句话并发送给具备 GitHub 与 Cloudflare 操作权限的 AI 助手：
+
+```text
+请将 <仓库链接> 这个 Browser OCR 项目部署到我的 Cloudflare Workers，使用我账户中的自定义域名和 R2 模型存储，按仓库 README 配置模型 CORS 并完成页面与 OCR 实测；不要把域名、密钥或本地部署配置提交回 GitHub。
+```
+
+AI 应从 `deployment.config.json.example` 生成本地配置，运行 `npm run deploy`，并验证页面、模型请求 CORS 和一次图片识别。用户只需在 AI 询问时确认 Cloudflare 账户、页面域名和模型存储位置。
+
+## 3. 本地部署配置
 
 个人 Worker、自定义域名和模型 CDN 地址都放在根目录的 `deployment.config.json`，该文件被 Git 忽略。先复制模板：
 
@@ -47,7 +57,7 @@ Copy-Item deployment.config.json.example deployment.config.json
 
 `npm run deploy` 会先执行该生成步骤；配置缺失或 URL 格式不正确时会停止发布。没有本地配置时，`npm run build` 使用 `wrangler.example.jsonc` 编译，便于检查公开仓库代码，但不能用于生产发布。
 
-## 3. 模型资源接入
+## 4. 模型资源接入
 
 模型目录为 `public/models/ppocrv6/{tiny|small|medium}/v1/`。每个目录包含 `det.onnx`、`rec.onnx`、`charset.json` 和官方 `inference.json`/`inference.yml` 元数据。`.onnx` 文件仅供本地开发，已由 `.gitignore` 排除。
 
@@ -72,7 +82,7 @@ ort/{runtime-loader.mjs,runtime.wasm}
 4. 更新 `public/models/manifest.example.json` 中与模型适配有关的字段。
 5. 使用浏览器实际执行 Tiny，再验证 Small 和 Medium。
 
-## 4. Cloudflare 发布和 CORS
+## 5. Cloudflare 发布和 CORS
 
 在 Cloudflare 中先将 `siteDomain` 所在域名添加到同一账户。模型如果存放在 R2，应使用模型域名提供静态读取，并允许以下来源：
 
@@ -97,17 +107,17 @@ npm run deploy
 
 发布后至少验证：页面返回 200、浏览器可加载 Tiny 模型、模型请求的 CORS 响应头允许页面域名、选择图片后可得到识别结果。
 
-## 5. 坐标结果按行显示
+## 6. 坐标结果按行显示
 
 每条 `OcrResultItem` 都包含 `box: [x, y, width, height]`。`app/ocr/line-layout.ts` 使用文本框的垂直重叠比例或中心点距离判断是否属于同一原图行，再按 `x` 坐标从左到右排列。逐项列表继续显示原始文本框；按原图行显示只改变页面阅读方式，不修改 JSON/CSV 的原始坐标数据。
 
-## 6. 固定 OCR 回归样本
+## 7. 固定 OCR 回归样本
 
 `examples/ocr-slow-down/snipaste-slow-down.png` 是固定的中英文回归图片；`expected.txt` 是人工校对文本，`actual.txt` 与 `report.json` 由 `npm run test:ocr-sample` 更新。脚本以归一化字符准确率评估结果，低于 90% 时返回失败。
 
 当前 PP-OCRv6 ONNX 识别模型支持动态宽度。识别阶段会根据文本框宽高比生成宽度不超过 1600 像素的输入，并在检测框周围保留上下与左右边距，避免把长文本压缩到固定小宽度或截断字形。模型输出已包含 Softmax 概率，置信度直接使用每个非空白字符的最大概率。
 
-### 6.1 识别输入的经验与禁止项
+### 7.1 识别输入的经验与禁止项
 
 - `recMaxWidth` 是最大宽度。实际画布宽度使用 `targetWidth = min(recMaxWidth, ceil(48 * cropWidth / cropHeight))`，不能把每一行都塞进固定宽度画布。
 - 长文本过度压缩会混淆细笔画、标点和相邻字符；动态宽度模型应优先保持行内字符比例，再在达到上限时限制宽度。
@@ -115,7 +125,7 @@ npm run deploy
 - 调整预处理、裁切边距、`recMaxWidth`、模型文件或置信度解码后，必须执行 `npm run test:ocr-sample`。仅当归一化字符准确率不低于 90% 时，改动才能通过。
 - 固定样本的 `expected.txt` 根据原图人工校对，不能因为当前识别结果不同而直接覆盖它。
 
-## 7. 文件职责
+## 8. 文件职责
 
 | 文件 | 职责 |
 | --- | --- |
