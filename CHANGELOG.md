@@ -14,6 +14,7 @@
 
 ### Changed
 
+- AI 部署提示改为直接引用公开 GitHub 仓库地址，并明确要求部署者拥有 Cloudflare 账号和已托管的可用域名。
 - README 的首选部署入口改为可直接发送给 AI 助手的 Cloudflare 部署指令；开发文档保留本地配置与验证约束。
 - 公开仓库改用本地 `deployment.config.json` 生成 Worker 路由和模型清单；真实页面域名、模型资源地址及其生成文件均不再提交到 Git。
 - 重写 README 的项目简介和 Cloudflare Workers 部署步骤，并补充模型资源、CORS 与本地配置说明。

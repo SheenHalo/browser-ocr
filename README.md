@@ -35,13 +35,13 @@ npm run test:ocr-sample
 
 ## 让 AI 部署到 Cloudflare
 
-将本仓库的 GitHub 链接替换到下面这句话的 `<仓库链接>`，整句发送给你常用的 AI 助手即可：
+使用前，你必须拥有一个 Cloudflare 账号，以及一个已添加到该 Cloudflare 账号、DNS 状态正常的可用域名。将下面整句话发送给你常用的 AI 助手即可：
 
 ```text
-请将 <仓库链接> 这个 Browser OCR 项目部署到我的 Cloudflare Workers，使用我账户中的自定义域名和 R2 模型存储，按仓库 README 配置模型 CORS 并完成页面与 OCR 实测；不要把域名、密钥或本地部署配置提交回 GitHub。
+请将 https://github.com/SheenHalo/browser-ocr.git 这个 Browser OCR 项目部署到我的 Cloudflare Workers。我已有 Cloudflare 账号和一个已在 Cloudflare 托管、可用的域名；请使用该账户中的自定义域名和 R2 模型存储，按仓库 README 配置模型 CORS 并完成页面与 OCR 实测；不要把域名、密钥或本地部署配置提交回 GitHub。
 ```
 
-AI 助手需要 GitHub 与 Cloudflare 的操作权限，并会向你询问要使用的页面域名。模型目录、运行时文件和 CORS 规则已在仓库文档中说明；AI 应使用这些说明完成模型发布和验证。
+AI 助手需要 GitHub 与 Cloudflare 的操作权限，并会向你询问要使用的页面域名。模型目录、运行时文件和 CORS 规则已在仓库文档中说明；AI 应使用这些说明完成模型发布和验证。没有 Cloudflare 账号或已托管的可用域名时，无法绑定 Workers 自定义域名。
 
 仓库已忽略 `deployment.config.json`、`wrangler.jsonc` 和 `public/models/manifest.json`。它们会保存每个部署实例的域名与模型地址；公开仓库只保留对应的 `*.example` 模板。
 

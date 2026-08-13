@@ -23,13 +23,13 @@ npm run test:ocr-sample
 
 ## 2. 交给 AI 助手部署
 
-将 GitHub 仓库地址代入以下一句话并发送给具备 GitHub 与 Cloudflare 操作权限的 AI 助手：
+部署者必须拥有 Cloudflare 账号，以及一个已添加到该账号、DNS 状态正常的可用域名。将以下一句话发送给具备 GitHub 与 Cloudflare 操作权限的 AI 助手：
 
 ```text
-请将 <仓库链接> 这个 Browser OCR 项目部署到我的 Cloudflare Workers，使用我账户中的自定义域名和 R2 模型存储，按仓库 README 配置模型 CORS 并完成页面与 OCR 实测；不要把域名、密钥或本地部署配置提交回 GitHub。
+请将 https://github.com/SheenHalo/browser-ocr.git 这个 Browser OCR 项目部署到我的 Cloudflare Workers。我已有 Cloudflare 账号和一个已在 Cloudflare 托管、可用的域名；请使用该账户中的自定义域名和 R2 模型存储，按仓库 README 配置模型 CORS 并完成页面与 OCR 实测；不要把域名、密钥或本地部署配置提交回 GitHub。
 ```
 
-AI 应从 `deployment.config.json.example` 生成本地配置，运行 `npm run deploy`，并验证页面、模型请求 CORS 和一次图片识别。用户只需在 AI 询问时确认 Cloudflare 账户、页面域名和模型存储位置。
+AI 应从 `deployment.config.json.example` 生成本地配置，运行 `npm run deploy`，并验证页面、模型请求 CORS 和一次图片识别。用户只需在 AI 询问时确认 Cloudflare 账户、已托管的页面域名和模型存储位置。
 
 ## 3. 本地部署配置
 
