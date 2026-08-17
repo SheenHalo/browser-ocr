@@ -20,8 +20,14 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  height: 100%;
+}
+
 body {
   margin: 0;
+  overflow: hidden;
   background:
     radial-gradient(circle at 8% 0%, rgba(13, 139, 131, 0.09), transparent 26rem),
     linear-gradient(135deg, #f7fafb 0%, #f2f5f7 52%, #eef2f5 100%);
@@ -44,16 +50,22 @@ button:disabled {
 }
 
 .ocr-shell {
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
   padding: 32px clamp(18px, 4vw, 64px) 40px;
 }
 
 .topbar {
   display: flex;
+  flex: 0 0 auto;
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
   max-width: 1440px;
+  width: 100%;
   margin: 0 auto 24px;
 }
 
@@ -96,10 +108,12 @@ h1 {
 
 .control-panel {
   display: grid;
+  flex: 0 0 auto;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 18px;
   max-width: 1440px;
+  width: 100%;
   margin: 0 auto 18px;
   padding: 14px;
 }
@@ -167,6 +181,10 @@ h1 {
   justify-self: end;
 }
 
+.result-actions {
+  flex: 0 0 auto;
+}
+
 .primary-button {
   border-color: var(--teal);
   background: var(--teal);
@@ -231,17 +249,24 @@ h1 {
   display: grid;
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
   gap: 18px;
+  width: 100%;
   max-width: 1440px;
+  min-height: 0;
+  flex: 1 1 auto;
   margin: 0 auto;
 }
 
 .workspace-panel {
-  min-height: 610px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
   padding: 18px;
 }
 
 .panel-heading {
   display: flex;
+  flex: 0 0 auto;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
@@ -277,9 +302,10 @@ h1 {
 .preview-shell {
   position: relative;
   display: flex;
+  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
-  min-height: 530px;
+  min-height: 0;
   overflow: hidden;
   border: 1px dashed #b9cbd7;
   border-radius: 16px;
@@ -345,20 +371,21 @@ h1 {
 
 .preview-stage {
   position: relative;
-  display: inline-flex;
-  max-width: 100%;
-  max-height: 492px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   border-radius: 10px;
   background: #d9e1e6;
   box-shadow: 0 12px 24px rgba(18, 42, 70, 0.12);
 }
 
-.preview-stage img,
-.preview-stage canvas {
+.preview-stage img {
   display: block;
-  max-width: 100%;
-  max-height: 492px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
@@ -367,6 +394,7 @@ h1 {
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: contain;
   pointer-events: none;
 }
 
@@ -377,6 +405,7 @@ h1 {
 
 .result-view-switch {
   display: inline-flex;
+  flex: 0 0 auto;
   align-self: flex-start;
   gap: 4px;
   margin: -4px 0 12px;
@@ -404,8 +433,9 @@ h1 {
 }
 
 .results-body {
-  min-height: 530px;
-  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: #fbfcfd;
@@ -413,7 +443,8 @@ h1 {
 
 .empty-results {
   display: grid;
-  min-height: 530px;
+  min-height: 240px;
+  height: 100%;
   place-items: center;
   padding: 30px;
   color: var(--muted);
@@ -515,6 +546,15 @@ h1 {
 }
 
 @media (max-width: 980px) {
+  body {
+    overflow: auto;
+  }
+
+  .ocr-shell {
+    height: auto;
+    overflow: visible;
+  }
+
   .topbar {
     align-items: stretch;
     flex-direction: column;
@@ -535,7 +575,13 @@ h1 {
   }
 
   .workspace-panel {
-    min-height: auto;
+    min-height: 480px;
+    overflow: hidden;
+  }
+
+  .dropzone,
+  .preview-shell {
+    min-height: 420px;
   }
 }
 
@@ -553,10 +599,13 @@ h1 {
   }
 
   .dropzone,
-  .preview-shell,
+  .preview-shell {
+    min-height: 320px;
+  }
+
   .results-body,
   .empty-results {
-    min-height: 400px;
+    min-height: 240px;
   }
 
   .toolbar-actions,

@@ -123,7 +123,7 @@ function extractBoxes(tensor: ort.Tensor, descriptor: ModelDescriptor, originalW
   const height = dims[dims.length - 2] || detHeight;
   const width = dims[dims.length - 1] || detWidth;
   const threshold = descriptor.detPostprocess === "dbnet" ? 0.2 : 0.25;
-  const channel = Math.min(channels - 1, descriptor.detPostprocess === "dbnet" ? 0 : 0);
+  const channel = Math.min(channels - 1, 0);
   const visited = new Uint8Array(width * height);
   const boxes: Box[] = [];
   const queueX = new Int32Array(width * height);
